@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="8.0.26" />
+    <PackageReference Include="Microsoft.AspNetCore.SignalR.Common" Version="10.0.9" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="10.2.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\GPS.Application\GPS.Application.csproj" />
+    <ProjectReference Include="..\GPS.Infrastructure\GPS.Infrastructure.csproj" />
+    <ProjectReference Include="..\GPS.Persistence\GPS.Persistence.csproj" />
+  </ItemGroup>
+
+</Project>

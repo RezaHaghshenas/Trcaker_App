@@ -1,0 +1,30 @@
+version: '3.9'
+
+services:
+
+  api:
+    build:
+      context: .
+      dockerfile: src/GPS.Api/Dockerfile
+    ports:
+      - "5000:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__Default=Host=db;Database=gps;Username=postgres;Password=1234
+    depends_on:
+      - db
+
+  db:
+    image: postgres:16
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 1234
+      POSTGRES_DB: gps
+    ports:
+      - "5432:5432"
+    volumes:
+      - gps_data:/var/lib/postgresql/data
+
+volumes:
+  gps_data:

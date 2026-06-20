@@ -1,0 +1,15 @@
+C:\Users\Reza\Desktop\Tracker_App\src\GPS.Application\bin\Debug\net8.0\GPS.Application.deps.json
+C:\Users\Reza\Desktop\Tracker_App\src\GPS.Application\bin\Debug\net8.0\GPS.Application.dll
+C:\Users\Reza\Desktop\Tracker_App\src\GPS.Application\bin\Debug\net8.0\GPS.Application.pdb
+C:\Users\Reza\Desktop\Tracker_App\src\GPS.Application\bin\Debug\net8.0\GPS.Domain.dll
+C:\Users\Reza\Desktop\Tracker_App\src\GPS.Application\bin\Debug\net8.0\GPS.Domain.pdb
+C:\Users\Reza\Desktop\Tracker_App\src\GPS.Application\obj\Debug\net8.0\GPS.Application.csproj.AssemblyReference.cache
+C:\Users\Reza\Desktop\Tracker_App\src\GPS.Application\obj\Debug\net8.0\GPS.Application.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Reza\Desktop\Tracker_App\src\GPS.Application\obj\Debug\net8.0\GPS.Application.AssemblyInfoInputs.cache
+C:\Users\Reza\Desktop\Tracker_App\src\GPS.Application\obj\Debug\net8.0\GPS.Application.AssemblyInfo.cs
+C:\Users\Reza\Desktop\Tracker_App\src\GPS.Application\obj\Debug\net8.0\GPS.Application.csproj.CoreCompileInputs.cache
+C:\Users\Reza\Desktop\Tracker_App\src\GPS.Application\obj\Debug\net8.0\GPS.Appl.71B6BE07.Up2Date
+C:\Users\Reza\Desktop\Tracker_App\src\GPS.Application\obj\Debug\net8.0\GPS.Application.dll
+C:\Users\Reza\Desktop\Tracker_App\src\GPS.Application\obj\Debug\net8.0\refint\GPS.Application.dll
+C:\Users\Reza\Desktop\Tracker_App\src\GPS.Application\obj\Debug\net8.0\GPS.Application.pdb
+C:\Users\Reza\Desktop\Tracker_App\src\GPS.Application\obj\Debug\net8.0\ref\GPS.Application.dll
