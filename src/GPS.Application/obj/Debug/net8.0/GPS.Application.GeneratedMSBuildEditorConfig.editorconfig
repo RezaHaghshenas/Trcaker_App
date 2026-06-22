@@ -8,6 +8,6 @@ build_property.PlatformNeutralAssembly =
 build_property.EnforceExtendedAnalyzerRules = 
 build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property.RootNamespace = GPS.Application
-build_property.ProjectDir = C:\Users\Reza\Desktop\Tracker_App\src\GPS.Application\
+build_property.ProjectDir = C:\Users\Reza\Desktop\Tracker_App\Trcaker_App\src\GPS.Application\
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 
