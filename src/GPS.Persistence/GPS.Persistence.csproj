@@ -1,6 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
+    <ProjectReference Include="..\GPS.Application\GPS.Application.csproj" />
     <ProjectReference Include="..\GPS.Domain\GPS.Domain.csproj" />
   </ItemGroup>
 

@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Reza\\Desktop\\Tracker_App\\src\\GPS.Api\\GPS.Api.csproj": {}
+    "C:\\Users\\Reza\\Desktop\\Tracker_App\\Trcaker_App\\src\\GPS.Api\\GPS.Api.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Reza\\Desktop\\Tracker_App\\src\\GPS.Api\\GPS.Api.csproj": {
+    "C:\\Users\\Reza\\Desktop\\Tracker_App\\Trcaker_App\\src\\GPS.Api\\GPS.Api.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Reza\\Desktop\\Tracker_App\\src\\GPS.Api\\GPS.Api.csproj",
+        "projectUniqueName": "C:\\Users\\Reza\\Desktop\\Tracker_App\\Trcaker_App\\src\\GPS.Api\\GPS.Api.csproj",
         "projectName": "GPS.Api",
-        "projectPath": "C:\\Users\\Reza\\Desktop\\Tracker_App\\src\\GPS.Api\\GPS.Api.csproj",
+        "projectPath": "C:\\Users\\Reza\\Desktop\\Tracker_App\\Trcaker_App\\src\\GPS.Api\\GPS.Api.csproj",
         "packagesPath": "C:\\Users\\Reza\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Reza\\Desktop\\Tracker_App\\src\\GPS.Api\\obj\\",
+        "outputPath": "C:\\Users\\Reza\\Desktop\\Tracker_App\\Trcaker_App\\src\\GPS.Api\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\Reza\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -26,14 +26,14 @@
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "C:\\Users\\Reza\\Desktop\\Tracker_App\\src\\GPS.Application\\GPS.Application.csproj": {
-                "projectPath": "C:\\Users\\Reza\\Desktop\\Tracker_App\\src\\GPS.Application\\GPS.Application.csproj"
+              "C:\\Users\\Reza\\Desktop\\Tracker_App\\Trcaker_App\\src\\GPS.Application\\GPS.Application.csproj": {
+                "projectPath": "C:\\Users\\Reza\\Desktop\\Tracker_App\\Trcaker_App\\src\\GPS.Application\\GPS.Application.csproj"
               },
-              "C:\\Users\\Reza\\Desktop\\Tracker_App\\src\\GPS.Infrastructure\\GPS.Infrastructure.csproj": {
-                "projectPath": "C:\\Users\\Reza\\Desktop\\Tracker_App\\src\\GPS.Infrastructure\\GPS.Infrastructure.csproj"
+              "C:\\Users\\Reza\\Desktop\\Tracker_App\\Trcaker_App\\src\\GPS.Infrastructure\\GPS.Infrastructure.csproj": {
+                "projectPath": "C:\\Users\\Reza\\Desktop\\Tracker_App\\Trcaker_App\\src\\GPS.Infrastructure\\GPS.Infrastructure.csproj"
               },
-              "C:\\Users\\Reza\\Desktop\\Tracker_App\\src\\GPS.Persistence\\GPS.Persistence.csproj": {
-                "projectPath": "C:\\Users\\Reza\\Desktop\\Tracker_App\\src\\GPS.Persistence\\GPS.Persistence.csproj"
+              "C:\\Users\\Reza\\Desktop\\Tracker_App\\Trcaker_App\\src\\GPS.Persistence\\GPS.Persistence.csproj": {
+                "projectPath": "C:\\Users\\Reza\\Desktop\\Tracker_App\\Trcaker_App\\src\\GPS.Persistence\\GPS.Persistence.csproj"
               }
             }
           }
@@ -60,6 +60,12 @@
             "Microsoft.AspNetCore.SignalR.Common": {
               "target": "Package",
               "version": "[10.0.9, )"
+            },
+            "Microsoft.EntityFrameworkCore.Design": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[8.0.22, )"
             },
             "Swashbuckle.AspNetCore": {
               "target": "Package",
@@ -89,14 +95,14 @@
         }
       }
     },
-    "C:\\Users\\Reza\\Desktop\\Tracker_App\\src\\GPS.Application\\GPS.Application.csproj": {
+    "C:\\Users\\Reza\\Desktop\\Tracker_App\\Trcaker_App\\src\\GPS.Application\\GPS.Application.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Reza\\Desktop\\Tracker_App\\src\\GPS.Application\\GPS.Application.csproj",
+        "projectUniqueName": "C:\\Users\\Reza\\Desktop\\Tracker_App\\Trcaker_App\\src\\GPS.Application\\GPS.Application.csproj",
         "projectName": "GPS.Application",
-        "projectPath": "C:\\Users\\Reza\\Desktop\\Tracker_App\\src\\GPS.Application\\GPS.Application.csproj",
+        "projectPath": "C:\\Users\\Reza\\Desktop\\Tracker_App\\Trcaker_App\\src\\GPS.Application\\GPS.Application.csproj",
         "packagesPath": "C:\\Users\\Reza\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Reza\\Desktop\\Tracker_App\\src\\GPS.Application\\obj\\",
+        "outputPath": "C:\\Users\\Reza\\Desktop\\Tracker_App\\Trcaker_App\\src\\GPS.Application\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\Reza\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -111,8 +117,8 @@
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "C:\\Users\\Reza\\Desktop\\Tracker_App\\src\\GPS.Domain\\GPS.Domain.csproj": {
-                "projectPath": "C:\\Users\\Reza\\Desktop\\Tracker_App\\src\\GPS.Domain\\GPS.Domain.csproj"
+              "C:\\Users\\Reza\\Desktop\\Tracker_App\\Trcaker_App\\src\\GPS.Domain\\GPS.Domain.csproj": {
+                "projectPath": "C:\\Users\\Reza\\Desktop\\Tracker_App\\Trcaker_App\\src\\GPS.Domain\\GPS.Domain.csproj"
               }
             }
           }
@@ -139,10 +145,6 @@
             "MediatR": {
               "target": "Package",
               "version": "[14.1.0, )"
-            },
-            "MediatR.Extensions.Microsoft.DependencyInjection": {
-              "target": "Package",
-              "version": "[11.1.0, )"
             }
           },
           "imports": [
@@ -165,14 +167,14 @@
         }
       }
     },
-    "C:\\Users\\Reza\\Desktop\\Tracker_App\\src\\GPS.Domain\\GPS.Domain.csproj": {
+    "C:\\Users\\Reza\\Desktop\\Tracker_App\\Trcaker_App\\src\\GPS.Domain\\GPS.Domain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Reza\\Desktop\\Tracker_App\\src\\GPS.Domain\\GPS.Domain.csproj",
+        "projectUniqueName": "C:\\Users\\Reza\\Desktop\\Tracker_App\\Trcaker_App\\src\\GPS.Domain\\GPS.Domain.csproj",
         "projectName": "GPS.Domain",
-        "projectPath": "C:\\Users\\Reza\\Desktop\\Tracker_App\\src\\GPS.Domain\\GPS.Domain.csproj",
+        "projectPath": "C:\\Users\\Reza\\Desktop\\Tracker_App\\Trcaker_App\\src\\GPS.Domain\\GPS.Domain.csproj",
         "packagesPath": "C:\\Users\\Reza\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Reza\\Desktop\\Tracker_App\\src\\GPS.Domain\\obj\\",
+        "outputPath": "C:\\Users\\Reza\\Desktop\\Tracker_App\\Trcaker_App\\src\\GPS.Domain\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\Reza\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -223,14 +225,14 @@
         }
       }
     },
-    "C:\\Users\\Reza\\Desktop\\Tracker_App\\src\\GPS.Infrastructure\\GPS.Infrastructure.csproj": {
+    "C:\\Users\\Reza\\Desktop\\Tracker_App\\Trcaker_App\\src\\GPS.Infrastructure\\GPS.Infrastructure.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Reza\\Desktop\\Tracker_App\\src\\GPS.Infrastructure\\GPS.Infrastructure.csproj",
+        "projectUniqueName": "C:\\Users\\Reza\\Desktop\\Tracker_App\\Trcaker_App\\src\\GPS.Infrastructure\\GPS.Infrastructure.csproj",
         "projectName": "GPS.Infrastructure",
-        "projectPath": "C:\\Users\\Reza\\Desktop\\Tracker_App\\src\\GPS.Infrastructure\\GPS.Infrastructure.csproj",
+        "projectPath": "C:\\Users\\Reza\\Desktop\\Tracker_App\\Trcaker_App\\src\\GPS.Infrastructure\\GPS.Infrastructure.csproj",
         "packagesPath": "C:\\Users\\Reza\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Reza\\Desktop\\Tracker_App\\src\\GPS.Infrastructure\\obj\\",
+        "outputPath": "C:\\Users\\Reza\\Desktop\\Tracker_App\\Trcaker_App\\src\\GPS.Infrastructure\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\Reza\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -245,11 +247,11 @@
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "C:\\Users\\Reza\\Desktop\\Tracker_App\\src\\GPS.Application\\GPS.Application.csproj": {
-                "projectPath": "C:\\Users\\Reza\\Desktop\\Tracker_App\\src\\GPS.Application\\GPS.Application.csproj"
+              "C:\\Users\\Reza\\Desktop\\Tracker_App\\Trcaker_App\\src\\GPS.Application\\GPS.Application.csproj": {
+                "projectPath": "C:\\Users\\Reza\\Desktop\\Tracker_App\\Trcaker_App\\src\\GPS.Application\\GPS.Application.csproj"
               },
-              "C:\\Users\\Reza\\Desktop\\Tracker_App\\src\\GPS.Domain\\GPS.Domain.csproj": {
-                "projectPath": "C:\\Users\\Reza\\Desktop\\Tracker_App\\src\\GPS.Domain\\GPS.Domain.csproj"
+              "C:\\Users\\Reza\\Desktop\\Tracker_App\\Trcaker_App\\src\\GPS.Domain\\GPS.Domain.csproj": {
+                "projectPath": "C:\\Users\\Reza\\Desktop\\Tracker_App\\Trcaker_App\\src\\GPS.Domain\\GPS.Domain.csproj"
               }
             }
           }
@@ -298,14 +300,14 @@
         }
       }
     },
-    "C:\\Users\\Reza\\Desktop\\Tracker_App\\src\\GPS.Persistence\\GPS.Persistence.csproj": {
+    "C:\\Users\\Reza\\Desktop\\Tracker_App\\Trcaker_App\\src\\GPS.Persistence\\GPS.Persistence.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Reza\\Desktop\\Tracker_App\\src\\GPS.Persistence\\GPS.Persistence.csproj",
+        "projectUniqueName": "C:\\Users\\Reza\\Desktop\\Tracker_App\\Trcaker_App\\src\\GPS.Persistence\\GPS.Persistence.csproj",
         "projectName": "GPS.Persistence",
-        "projectPath": "C:\\Users\\Reza\\Desktop\\Tracker_App\\src\\GPS.Persistence\\GPS.Persistence.csproj",
+        "projectPath": "C:\\Users\\Reza\\Desktop\\Tracker_App\\Trcaker_App\\src\\GPS.Persistence\\GPS.Persistence.csproj",
         "packagesPath": "C:\\Users\\Reza\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Reza\\Desktop\\Tracker_App\\src\\GPS.Persistence\\obj\\",
+        "outputPath": "C:\\Users\\Reza\\Desktop\\Tracker_App\\Trcaker_App\\src\\GPS.Persistence\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\Reza\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -320,8 +322,11 @@
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "C:\\Users\\Reza\\Desktop\\Tracker_App\\src\\GPS.Domain\\GPS.Domain.csproj": {
-                "projectPath": "C:\\Users\\Reza\\Desktop\\Tracker_App\\src\\GPS.Domain\\GPS.Domain.csproj"
+              "C:\\Users\\Reza\\Desktop\\Tracker_App\\Trcaker_App\\src\\GPS.Application\\GPS.Application.csproj": {
+                "projectPath": "C:\\Users\\Reza\\Desktop\\Tracker_App\\Trcaker_App\\src\\GPS.Application\\GPS.Application.csproj"
+              },
+              "C:\\Users\\Reza\\Desktop\\Tracker_App\\Trcaker_App\\src\\GPS.Domain\\GPS.Domain.csproj": {
+                "projectPath": "C:\\Users\\Reza\\Desktop\\Tracker_App\\Trcaker_App\\src\\GPS.Domain\\GPS.Domain.csproj"
               }
             }
           }
@@ -340,6 +345,16 @@
       "frameworks": {
         "net8.0": {
           "targetAlias": "net8.0",
+          "dependencies": {
+            "Microsoft.EntityFrameworkCore": {
+              "target": "Package",
+              "version": "[8.0.22, )"
+            },
+            "Npgsql.EntityFrameworkCore.PostgreSQL": {
+              "target": "Package",
+              "version": "[8.0.11, )"
+            }
+          },
           "imports": [
             "net461",
             "net462",

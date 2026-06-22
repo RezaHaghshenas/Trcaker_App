@@ -1,3 +1,5 @@
+using GPS.Application.Abstractions.Persistence;
+using GPS.Persistence.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -14,6 +16,8 @@ public static class DependencyInjection
         services.AddDbContext<GpsDbContext>(options =>
             options.UseNpgsql(connectionString, npgsqlOptions =>
                 npgsqlOptions.MigrationsAssembly(typeof(GpsDbContext).Assembly.FullName)));
+
+        services.AddScoped<IUserAccountRepository, UserAccountRepository>();
 
         return services;
     }

@@ -13,11 +13,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\Reza\\Desktop\\Tracker_App\\src\\GPS.Domain\\GPS.Domain.csproj",
+      "projectUniqueName": "C:\\Users\\Reza\\Desktop\\Tracker_App\\Trcaker_App\\src\\GPS.Domain\\GPS.Domain.csproj",
       "projectName": "GPS.Domain",
-      "projectPath": "C:\\Users\\Reza\\Desktop\\Tracker_App\\src\\GPS.Domain\\GPS.Domain.csproj",
+      "projectPath": "C:\\Users\\Reza\\Desktop\\Tracker_App\\Trcaker_App\\src\\GPS.Domain\\GPS.Domain.csproj",
       "packagesPath": "C:\\Users\\Reza\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\Reza\\Desktop\\Tracker_App\\src\\GPS.Domain\\obj\\",
+      "outputPath": "C:\\Users\\Reza\\Desktop\\Tracker_App\\Trcaker_App\\src\\GPS.Domain\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\Reza\\AppData\\Roaming\\NuGet\\NuGet.Config"

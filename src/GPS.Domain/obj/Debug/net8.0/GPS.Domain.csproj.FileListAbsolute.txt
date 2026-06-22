@@ -9,3 +9,15 @@ C:\Users\Reza\Desktop\Tracker_App\src\GPS.Domain\obj\Debug\net8.0\GPS.Domain.dll
 C:\Users\Reza\Desktop\Tracker_App\src\GPS.Domain\obj\Debug\net8.0\refint\GPS.Domain.dll
 C:\Users\Reza\Desktop\Tracker_App\src\GPS.Domain\obj\Debug\net8.0\GPS.Domain.pdb
 C:\Users\Reza\Desktop\Tracker_App\src\GPS.Domain\obj\Debug\net8.0\ref\GPS.Domain.dll
+C:\Users\Reza\Desktop\Tracker_App\Trcaker_App\src\GPS.Domain\bin\Debug\net8.0\GPS.Domain.deps.json
+C:\Users\Reza\Desktop\Tracker_App\Trcaker_App\src\GPS.Domain\bin\Debug\net8.0\GPS.Domain.dll
+C:\Users\Reza\Desktop\Tracker_App\Trcaker_App\src\GPS.Domain\bin\Debug\net8.0\GPS.Domain.pdb
+C:\Users\Reza\Desktop\Tracker_App\Trcaker_App\src\GPS.Domain\obj\Debug\net8.0\GPS.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Reza\Desktop\Tracker_App\Trcaker_App\src\GPS.Domain\obj\Debug\net8.0\GPS.Domain.AssemblyInfoInputs.cache
+C:\Users\Reza\Desktop\Tracker_App\Trcaker_App\src\GPS.Domain\obj\Debug\net8.0\GPS.Domain.AssemblyInfo.cs
+C:\Users\Reza\Desktop\Tracker_App\Trcaker_App\src\GPS.Domain\obj\Debug\net8.0\GPS.Domain.csproj.CoreCompileInputs.cache
+C:\Users\Reza\Desktop\Tracker_App\Trcaker_App\src\GPS.Domain\obj\Debug\net8.0\GPS.Domain.sourcelink.json
+C:\Users\Reza\Desktop\Tracker_App\Trcaker_App\src\GPS.Domain\obj\Debug\net8.0\GPS.Domain.dll
+C:\Users\Reza\Desktop\Tracker_App\Trcaker_App\src\GPS.Domain\obj\Debug\net8.0\refint\GPS.Domain.dll
+C:\Users\Reza\Desktop\Tracker_App\Trcaker_App\src\GPS.Domain\obj\Debug\net8.0\GPS.Domain.pdb
+C:\Users\Reza\Desktop\Tracker_App\Trcaker_App\src\GPS.Domain\obj\Debug\net8.0\ref\GPS.Domain.dll
