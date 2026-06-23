@@ -6,6 +6,24 @@ namespace GPS.Persistence.Repositories;
 
 internal sealed class UserAccountRepository(GpsDbContext dbContext) : IUserAccountRepository
 {
+    public Task<UserAccount?> GetByIdAsync(Guid id, CancellationToken cancellationToken)
+    {
+        return dbContext.UserAccounts
+            .FirstOrDefaultAsync(account => account.Id == id, cancellationToken);
+    }
+
+    public async Task<IReadOnlyList<UserAccount>> GetListAsync(
+        int pageNumber,
+        int pageSize,
+        CancellationToken cancellationToken)
+    {
+        return await dbContext.UserAccounts
+            .OrderByDescending(account => account.CreatedAt)
+            .Skip((pageNumber - 1) * pageSize)
+            .Take(pageSize)
+            .ToListAsync(cancellationToken);
+    }
+
     public Task<bool> ExistsByMobileNumberAsync(string mobileNumber, CancellationToken cancellationToken)
     {
         return dbContext.UserAccounts
@@ -22,5 +40,11 @@ internal sealed class UserAccountRepository(GpsDbContext dbContext) : IUserAccou
     {
         await dbContext.UserAccounts.AddAsync(userAccount, cancellationToken);
         await dbContext.SaveChangesAsync(cancellationToken);
+    }
+
+    public Task UpdateAsync(UserAccount userAccount, CancellationToken cancellationToken)
+    {
+        dbContext.UserAccounts.Update(userAccount);
+        return dbContext.SaveChangesAsync(cancellationToken);
     }
 }

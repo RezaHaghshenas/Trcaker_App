@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("GPS.Domain")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5f44374a61bcbb299fdde373e47101cff545bdfa")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+83bd6ea5438635ada9820f2ddd9a0b9c11da11bd")]
 [assembly: System.Reflection.AssemblyProductAttribute("GPS.Domain")]
 [assembly: System.Reflection.AssemblyTitleAttribute("GPS.Domain")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

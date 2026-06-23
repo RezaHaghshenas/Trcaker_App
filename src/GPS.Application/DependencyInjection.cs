@@ -1,6 +1,9 @@
 using FluentValidation;
 using GPS.Application.Common.Behaviors;
 using GPS.Application.UserAccounts.Commands.CreateUserAccount;
+using GPS.Application.UserAccounts.Commands.DeactivateUserAccount;
+using GPS.Application.UserAccounts.Commands.UpdateUserAccount;
+using GPS.Application.UserAccounts.Queries.GetUserAccounts;
 using MediatR;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -15,6 +18,9 @@ public static class DependencyInjection
 
         services.AddScoped(typeof(IPipelineBehavior<,>), typeof(ValidationBehavior<,>));
         services.AddScoped<IValidator<CreateUserAccountCommand>, CreateUserAccountCommandValidator>();
+        services.AddScoped<IValidator<GetUserAccountsQuery>, GetUserAccountsQueryValidator>();
+        services.AddScoped<IValidator<UpdateUserAccountCommand>, UpdateUserAccountCommandValidator>();
+        services.AddScoped<IValidator<DeactivateUserAccountCommand>, DeactivateUserAccountCommandValidator>();
 
         return services;
     }
