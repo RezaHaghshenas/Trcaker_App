@@ -17,6 +17,7 @@ public static class DependencyInjection
             options.UseNpgsql(connectionString, npgsqlOptions =>
                 npgsqlOptions.MigrationsAssembly(typeof(GpsDbContext).Assembly.FullName)));
 
+        services.AddScoped<IDeviceRepository, DeviceRepository>();
         services.AddScoped<IUserAccountRepository, UserAccountRepository>();
 
         return services;

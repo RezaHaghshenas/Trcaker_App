@@ -21,5 +21,6 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.MapUserAccountEndpoints();
+app.MapDeviceEndpoints();
 
 app.Run();
