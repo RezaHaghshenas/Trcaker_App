@@ -1,4 +1,6 @@
 using FluentValidation;
+using GPS.Application.AdminDashboard.Queries.GetAdminDevices;
+using GPS.Application.AdminDashboard.Queries.GetAdminUsers;
 using GPS.Application.Authentication;
 using GPS.Application.Authentication.Commands.ChangeMobileNumber;
 using GPS.Application.Authentication.Commands.ChangePassword;
@@ -38,6 +40,8 @@ public static class DependencyInjection
 
         services.AddScoped<SessionResolver>();
         services.AddScoped(typeof(IPipelineBehavior<,>), typeof(ValidationBehavior<,>));
+        services.AddScoped<IValidator<GetAdminUsersQuery>, GetAdminUsersQueryValidator>();
+        services.AddScoped<IValidator<GetAdminDevicesQuery>, GetAdminDevicesQueryValidator>();
         services.AddScoped<IValidator<LoginWithPasswordCommand>, LoginWithPasswordCommandValidator>();
         services.AddScoped<IValidator<RequestLoginOtpCommand>, RequestLoginOtpCommandValidator>();
         services.AddScoped<IValidator<VerifyLoginOtpCommand>, VerifyLoginOtpCommandValidator>();

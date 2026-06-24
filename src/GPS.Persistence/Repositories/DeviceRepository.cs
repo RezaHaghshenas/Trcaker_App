@@ -35,6 +35,19 @@ internal sealed class DeviceRepository(GpsDbContext dbContext) : IDeviceReposito
             .ToListAsync(cancellationToken);
     }
 
+    public async Task<IReadOnlyList<Device>> GetListWithUserAccountAsync(
+        int pageNumber,
+        int pageSize,
+        CancellationToken cancellationToken)
+    {
+        return await dbContext.Devices
+            .Include(device => device.UserAccount)
+            .OrderByDescending(device => device.CreatedAt)
+            .Skip((pageNumber - 1) * pageSize)
+            .Take(pageSize)
+            .ToListAsync(cancellationToken);
+    }
+
     public async Task<IReadOnlyList<Device>> GetByUserAccountIdAsync(
         Guid userAccountId,
         CancellationToken cancellationToken)
@@ -43,6 +56,18 @@ internal sealed class DeviceRepository(GpsDbContext dbContext) : IDeviceReposito
             .Where(device => device.UserAccountId == userAccountId)
             .OrderByDescending(device => device.CreatedAt)
             .ToListAsync(cancellationToken);
+    }
+
+    public Task<int> CountAsync(CancellationToken cancellationToken)
+    {
+        return dbContext.Devices.CountAsync(cancellationToken);
+    }
+
+    public Task<int> CountOnlineAsync(DateTimeOffset onlineSince, CancellationToken cancellationToken)
+    {
+        return dbContext.Devices.CountAsync(
+            device => device.LastSeenAt != null && device.LastSeenAt >= onlineSince,
+            cancellationToken);
     }
 
     public Task<bool> ExistsByDeviceIdentifierAsync(

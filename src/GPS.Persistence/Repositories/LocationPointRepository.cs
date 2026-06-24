@@ -39,6 +39,12 @@ internal sealed class LocationPointRepository(GpsDbContext dbContext) : ILocatio
             .ToListAsync(cancellationToken);
     }
 
+    public Task<int> CountSinceAsync(DateTimeOffset since, CancellationToken cancellationToken)
+    {
+        return dbContext.LocationPoints
+            .CountAsync(point => point.RecordedAt >= since, cancellationToken);
+    }
+
     public async Task AddAsync(LocationPoint locationPoint, CancellationToken cancellationToken)
     {
         await dbContext.LocationPoints.AddAsync(locationPoint, cancellationToken);

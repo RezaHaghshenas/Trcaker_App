@@ -15,5 +15,6 @@ public interface ILocationPointRepository
         IReadOnlyCollection<Guid> deviceIds,
         CancellationToken cancellationToken);
 
+    Task<int> CountSinceAsync(DateTimeOffset since, CancellationToken cancellationToken);
     Task AddAsync(LocationPoint locationPoint, CancellationToken cancellationToken);
 }

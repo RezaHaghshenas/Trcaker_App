@@ -30,6 +30,16 @@ internal sealed class UserAccountRepository(GpsDbContext dbContext) : IUserAccou
             .ToListAsync(cancellationToken);
     }
 
+    public Task<int> CountAsync(CancellationToken cancellationToken)
+    {
+        return dbContext.UserAccounts.CountAsync(cancellationToken);
+    }
+
+    public Task<int> CountActiveAsync(CancellationToken cancellationToken)
+    {
+        return dbContext.UserAccounts.CountAsync(account => account.IsActive, cancellationToken);
+    }
+
     public Task<bool> ExistsByMobileNumberAsync(string mobileNumber, CancellationToken cancellationToken)
     {
         return dbContext.UserAccounts
