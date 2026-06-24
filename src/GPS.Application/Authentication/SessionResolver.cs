@@ -30,6 +30,15 @@ public sealed class SessionResolver(
             throw new UnauthorizedAccessException("Invalid or expired session.");
         }
 
+        var hasActiveSubscription = session.UserAccount.Subscriptions.Any(sub =>
+            (sub.Status == GPS.Domain.Enums.SubscriptionStatus.Active || sub.Status == GPS.Domain.Enums.SubscriptionStatus.Trial)
+            && sub.EndsAt >= DateTimeOffset.UtcNow);
+
+        if (!hasActiveSubscription)
+        {
+            throw new SubscriptionExpiredException();
+        }
+
         var sessionUser = new SessionUser(
             session.UserAccount.Id,
             session.UserAccount.FullName,

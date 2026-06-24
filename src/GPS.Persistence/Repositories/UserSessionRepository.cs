@@ -13,6 +13,7 @@ internal sealed class UserSessionRepository(GpsDbContext dbContext) : IUserSessi
     {
         return dbContext.UserSessions
             .Include(session => session.UserAccount)
+                .ThenInclude(account => account!.Subscriptions)
             .FirstOrDefaultAsync(
                 session => session.TokenHash == tokenHash
                     && session.RevokedAt == null

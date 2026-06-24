@@ -9,9 +9,5 @@ public sealed class RequestLoginOtpCommandValidator : AbstractValidator<RequestL
         RuleFor(command => command.DeviceIdentifier)
             .NotEmpty()
             .MaximumLength(80);
-
-        RuleFor(command => command.MobileNumber)
-            .NotEmpty()
-            .MaximumLength(32);
     }
 }

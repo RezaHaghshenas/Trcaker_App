@@ -13,7 +13,7 @@ public static class DependencyInjection
         services.AddHttpClient();
         services.AddSingleton<IPasswordHasher, PasswordHasher>();
         services.AddSingleton<ITokenGenerator, TokenGenerator>();
-        services.AddScoped<IOtpSender, KavenegarOtpSender>();
+        services.AddScoped<IOtpSender, ParsGreenOtpSender>();
 
         return services;
     }

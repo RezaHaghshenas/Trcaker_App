@@ -65,7 +65,15 @@ public sealed class SessionResolverTests
             Id = Guid.NewGuid(),
             FullName = "Reza Haghshenas",
             MobileNumber = "09123456789",
-            IsActive = true
+            IsActive = true,
+            Subscriptions = new List<Subscription>
+            {
+                new Subscription
+                {
+                    Status = GPS.Domain.Enums.SubscriptionStatus.Active,
+                    EndsAt = DateTimeOffset.UtcNow.AddYears(1)
+                }
+            }
         };
 
         var session = new UserSession
@@ -118,6 +126,49 @@ public sealed class SessionResolverTests
 
         // Act & Assert
         await Assert.ThrowsAsync<UnauthorizedAccessException>(() => 
+            _resolver.ResolveAsync(sessionToken, CancellationToken.None));
+    }
+
+    [Fact]
+    public async Task ResolveAsync_ShouldThrowSubscriptionExpiredException_WhenSubscriptionIsExpired()
+    {
+        // Arrange
+        var sessionToken = "valid-token";
+        var tokenHash = "token-hash-123";
+        var cacheKey = $"session:hash:{tokenHash}";
+
+        var userAccount = new UserAccount
+        {
+            Id = Guid.NewGuid(),
+            FullName = "Reza Haghshenas",
+            MobileNumber = "09123456789",
+            IsActive = true,
+            Subscriptions = new List<Subscription>
+            {
+                new Subscription
+                {
+                    Status = GPS.Domain.Enums.SubscriptionStatus.Active,
+                    EndsAt = DateTimeOffset.UtcNow.AddMinutes(-5) // Expired 5 minutes ago
+                }
+            }
+        };
+
+        var session = new UserSession
+        {
+            Id = Guid.NewGuid(),
+            UserAccountId = userAccount.Id,
+            UserAccount = userAccount,
+            ExpiresAt = DateTimeOffset.UtcNow.AddHours(2)
+        };
+
+        _tokenGeneratorMock.Hash(sessionToken).Returns(tokenHash);
+        _cacheServiceMock.GetAsync<SessionUser>(cacheKey, Arg.Any<CancellationToken>()).Returns((SessionUser?)null);
+        
+        _userSessionRepositoryMock.GetActiveByTokenHashAsync(tokenHash, Arg.Any<DateTimeOffset>(), Arg.Any<CancellationToken>())
+            .Returns(session);
+
+        // Act & Assert
+        await Assert.ThrowsAsync<SubscriptionExpiredException>(() => 
             _resolver.ResolveAsync(sessionToken, CancellationToken.None));
     }
 }

@@ -9,9 +9,5 @@ public sealed class RequestPasswordResetOtpCommandValidator : AbstractValidator<
         RuleFor(command => command.DeviceIdentifier)
             .NotEmpty()
             .MaximumLength(80);
-
-        RuleFor(command => command.MobileNumber)
-            .NotEmpty()
-            .MaximumLength(32);
     }
 }

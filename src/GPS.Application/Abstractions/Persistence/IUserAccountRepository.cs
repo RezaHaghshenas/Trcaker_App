@@ -13,4 +13,5 @@ public interface IUserAccountRepository
     Task<bool> ExistsByEmailAsync(string email, CancellationToken cancellationToken);
     Task AddAsync(UserAccount userAccount, CancellationToken cancellationToken);
     Task UpdateAsync(UserAccount userAccount, CancellationToken cancellationToken);
+    Task AddSubscriptionAsync(Subscription subscription, CancellationToken cancellationToken);
 }

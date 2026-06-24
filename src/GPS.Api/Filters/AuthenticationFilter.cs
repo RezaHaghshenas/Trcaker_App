@@ -30,6 +30,10 @@ public sealed class AuthenticationFilter(SessionResolver sessionResolver) : IEnd
 
             return await next(context);
         }
+        catch (SubscriptionExpiredException)
+        {
+            return Results.Json(new { error = "SubscriptionExpired", message = "اشتراک شما به پایان رسیده است." }, statusCode: 403);
+        }
         catch (UnauthorizedAccessException)
         {
             return Results.Unauthorized();

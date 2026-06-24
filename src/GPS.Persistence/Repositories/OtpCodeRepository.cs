@@ -24,6 +24,20 @@ internal sealed class OtpCodeRepository(GpsDbContext dbContext) : IOtpCodeReposi
             .FirstOrDefaultAsync(cancellationToken);
     }
 
+    public Task<List<OtpCode>> GetRecentOtpsAsync(
+        Guid userAccountId,
+        OtpPurpose purpose,
+        DateTimeOffset since,
+        CancellationToken cancellationToken)
+    {
+        return dbContext.OtpCodes
+            .Where(otpCode => otpCode.UserAccountId == userAccountId
+                && otpCode.Purpose == purpose
+                && otpCode.CreatedAt >= since)
+            .OrderByDescending(otpCode => otpCode.CreatedAt)
+            .ToListAsync(cancellationToken);
+    }
+
     public async Task AddAsync(OtpCode otpCode, CancellationToken cancellationToken)
     {
         await dbContext.OtpCodes.AddAsync(otpCode, cancellationToken);

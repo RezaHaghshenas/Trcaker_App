@@ -3,7 +3,9 @@ using GPS.Application.Tracking.Queries.GetDeviceTrackingStatus;
 using GPS.Application.Tracking.Queries.GetLastLocation;
 using GPS.Application.Tracking.Queries.GetLocationHistory;
 using GPS.Application.Tracking.Queries.GetMyTrackedDevices;
+using GPS.Application.Authentication;
 using MediatR;
+
 
 namespace GPS.Api.Endpoints;
 
@@ -35,11 +37,14 @@ public static class TrackingEndpoints
 
     private static async Task<IResult> GetLastLocationAsync(
         string deviceIdentifier,
+        string sessionToken,
+        SessionResolver sessionResolver,
         ISender sender,
         CancellationToken cancellationToken)
     {
         try
         {
+            await sessionResolver.ResolveAsync(sessionToken, cancellationToken);
             var response = await sender.Send(new GetLastLocationQuery(deviceIdentifier), cancellationToken);
 
             return response is null ? Results.NotFound() : Results.Ok(response);
@@ -48,17 +53,28 @@ public static class TrackingEndpoints
         {
             return Results.ValidationProblem(ToValidationErrors(exception));
         }
+        catch (SubscriptionExpiredException)
+        {
+            return Results.Json(new { error = "SubscriptionExpired", message = "اشتراک شما به پایان رسیده است." }, statusCode: 403);
+        }
+        catch (UnauthorizedAccessException)
+        {
+            return Results.Unauthorized();
+        }
     }
 
     private static async Task<IResult> GetLocationHistoryAsync(
         string deviceIdentifier,
         DateTimeOffset from,
         DateTimeOffset to,
+        string sessionToken,
+        SessionResolver sessionResolver,
         ISender sender,
         CancellationToken cancellationToken)
     {
         try
         {
+            await sessionResolver.ResolveAsync(sessionToken, cancellationToken);
             var response = await sender.Send(
                 new GetLocationHistoryQuery(deviceIdentifier, from, to),
                 cancellationToken);
@@ -69,15 +85,26 @@ public static class TrackingEndpoints
         {
             return Results.ValidationProblem(ToValidationErrors(exception));
         }
+        catch (SubscriptionExpiredException)
+        {
+            return Results.Json(new { error = "SubscriptionExpired", message = "اشتراک شما به پایان رسیده است." }, statusCode: 403);
+        }
+        catch (UnauthorizedAccessException)
+        {
+            return Results.Unauthorized();
+        }
     }
 
     private static async Task<IResult> GetDeviceStatusAsync(
         string deviceIdentifier,
+        string sessionToken,
+        SessionResolver sessionResolver,
         ISender sender,
         CancellationToken cancellationToken)
     {
         try
         {
+            await sessionResolver.ResolveAsync(sessionToken, cancellationToken);
             var response = await sender.Send(
                 new GetDeviceTrackingStatusQuery(deviceIdentifier),
                 cancellationToken);
@@ -87,6 +114,14 @@ public static class TrackingEndpoints
         catch (ValidationException exception)
         {
             return Results.ValidationProblem(ToValidationErrors(exception));
+        }
+        catch (SubscriptionExpiredException)
+        {
+            return Results.Json(new { error = "SubscriptionExpired", message = "اشتراک شما به پایان رسیده است." }, statusCode: 403);
+        }
+        catch (UnauthorizedAccessException)
+        {
+            return Results.Unauthorized();
         }
     }
 
@@ -104,6 +139,10 @@ public static class TrackingEndpoints
         catch (ValidationException exception)
         {
             return Results.ValidationProblem(ToValidationErrors(exception));
+        }
+        catch (SubscriptionExpiredException)
+        {
+            return Results.Json(new { error = "SubscriptionExpired", message = "اشتراک شما به پایان رسیده است." }, statusCode: 403);
         }
         catch (UnauthorizedAccessException)
         {

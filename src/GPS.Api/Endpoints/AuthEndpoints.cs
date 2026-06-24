@@ -7,7 +7,9 @@ using GPS.Application.Authentication.Commands.RequestMobileNumberChangeOtp;
 using GPS.Application.Authentication.Commands.RequestPasswordResetOtp;
 using GPS.Application.Authentication.Commands.ResetPassword;
 using GPS.Application.Authentication.Commands.VerifyLoginOtp;
+using GPS.Application.Authentication;
 using MediatR;
+
 
 namespace GPS.Api.Endpoints;
 
@@ -155,6 +157,10 @@ public static class AuthEndpoints
         catch (ValidationException exception)
         {
             return Results.ValidationProblem(ToValidationErrors(exception));
+        }
+        catch (SubscriptionExpiredException)
+        {
+            return Results.Json(new { error = "SubscriptionExpired", message = "اشتراک شما به پایان رسیده است." }, statusCode: 403);
         }
         catch (UnauthorizedAccessException)
         {

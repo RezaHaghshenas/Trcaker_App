@@ -2,6 +2,7 @@ using FluentValidation;
 using GPS.Application.AppBackend.Queries.GetAppDevices;
 using GPS.Application.AppBackend.Queries.GetAppHome;
 using GPS.Application.AppBackend.Queries.GetAppProfile;
+using GPS.Application.Authentication;
 using MediatR;
 
 namespace GPS.Api.Endpoints;
@@ -65,6 +66,10 @@ public static class AppEndpoints
         catch (ValidationException exception)
         {
             return Results.ValidationProblem(ToValidationErrors(exception));
+        }
+        catch (SubscriptionExpiredException)
+        {
+            return Results.Json(new { error = "SubscriptionExpired", message = "اشتراک شما به پایان رسیده است." }, statusCode: 403);
         }
         catch (UnauthorizedAccessException)
         {

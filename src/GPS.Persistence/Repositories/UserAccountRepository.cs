@@ -63,4 +63,10 @@ internal sealed class UserAccountRepository(GpsDbContext dbContext) : IUserAccou
         dbContext.UserAccounts.Update(userAccount);
         return dbContext.SaveChangesAsync(cancellationToken);
     }
+
+    public async Task AddSubscriptionAsync(Subscription subscription, CancellationToken cancellationToken)
+    {
+        await dbContext.Subscriptions.AddAsync(subscription, cancellationToken);
+        await dbContext.SaveChangesAsync(cancellationToken);
+    }
 }

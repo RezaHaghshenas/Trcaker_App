@@ -98,9 +98,7 @@ C:\Users\Reza\Desktop\Tracker_App\Trcaker_App\src\GPS.Api\bin\Debug\net8.0\Fluen
 C:\Users\Reza\Desktop\Tracker_App\Trcaker_App\src\GPS.Api\bin\Debug\net8.0\Humanizer.dll
 C:\Users\Reza\Desktop\Tracker_App\Trcaker_App\src\GPS.Api\bin\Debug\net8.0\MediatR.dll
 C:\Users\Reza\Desktop\Tracker_App\Trcaker_App\src\GPS.Api\bin\Debug\net8.0\MediatR.Contracts.dll
-C:\Users\Reza\Desktop\Tracker_App\Trcaker_App\src\GPS.Api\bin\Debug\net8.0\Microsoft.AspNetCore.Connections.Abstractions.dll
 C:\Users\Reza\Desktop\Tracker_App\Trcaker_App\src\GPS.Api\bin\Debug\net8.0\Microsoft.AspNetCore.OpenApi.dll
-C:\Users\Reza\Desktop\Tracker_App\Trcaker_App\src\GPS.Api\bin\Debug\net8.0\Microsoft.AspNetCore.SignalR.Common.dll
 C:\Users\Reza\Desktop\Tracker_App\Trcaker_App\src\GPS.Api\bin\Debug\net8.0\Microsoft.Bcl.AsyncInterfaces.dll
 C:\Users\Reza\Desktop\Tracker_App\Trcaker_App\src\GPS.Api\bin\Debug\net8.0\Microsoft.CodeAnalysis.dll
 C:\Users\Reza\Desktop\Tracker_App\Trcaker_App\src\GPS.Api\bin\Debug\net8.0\Microsoft.CodeAnalysis.CSharp.dll
@@ -111,6 +109,7 @@ C:\Users\Reza\Desktop\Tracker_App\Trcaker_App\src\GPS.Api\bin\Debug\net8.0\Micro
 C:\Users\Reza\Desktop\Tracker_App\Trcaker_App\src\GPS.Api\bin\Debug\net8.0\Microsoft.EntityFrameworkCore.Design.dll
 C:\Users\Reza\Desktop\Tracker_App\Trcaker_App\src\GPS.Api\bin\Debug\net8.0\Microsoft.EntityFrameworkCore.Relational.dll
 C:\Users\Reza\Desktop\Tracker_App\Trcaker_App\src\GPS.Api\bin\Debug\net8.0\Microsoft.Extensions.Caching.Memory.dll
+C:\Users\Reza\Desktop\Tracker_App\Trcaker_App\src\GPS.Api\bin\Debug\net8.0\Microsoft.Extensions.Caching.StackExchangeRedis.dll
 C:\Users\Reza\Desktop\Tracker_App\Trcaker_App\src\GPS.Api\bin\Debug\net8.0\Microsoft.Extensions.Configuration.dll
 C:\Users\Reza\Desktop\Tracker_App\Trcaker_App\src\GPS.Api\bin\Debug\net8.0\Microsoft.Extensions.Configuration.Abstractions.dll
 C:\Users\Reza\Desktop\Tracker_App\Trcaker_App\src\GPS.Api\bin\Debug\net8.0\Microsoft.Extensions.Configuration.Binder.dll
@@ -124,7 +123,6 @@ C:\Users\Reza\Desktop\Tracker_App\Trcaker_App\src\GPS.Api\bin\Debug\net8.0\Micro
 C:\Users\Reza\Desktop\Tracker_App\Trcaker_App\src\GPS.Api\bin\Debug\net8.0\Microsoft.Extensions.DependencyModel.dll
 C:\Users\Reza\Desktop\Tracker_App\Trcaker_App\src\GPS.Api\bin\Debug\net8.0\Microsoft.Extensions.Diagnostics.dll
 C:\Users\Reza\Desktop\Tracker_App\Trcaker_App\src\GPS.Api\bin\Debug\net8.0\Microsoft.Extensions.Diagnostics.Abstractions.dll
-C:\Users\Reza\Desktop\Tracker_App\Trcaker_App\src\GPS.Api\bin\Debug\net8.0\Microsoft.Extensions.Features.dll
 C:\Users\Reza\Desktop\Tracker_App\Trcaker_App\src\GPS.Api\bin\Debug\net8.0\Microsoft.Extensions.FileProviders.Abstractions.dll
 C:\Users\Reza\Desktop\Tracker_App\Trcaker_App\src\GPS.Api\bin\Debug\net8.0\Microsoft.Extensions.FileProviders.Physical.dll
 C:\Users\Reza\Desktop\Tracker_App\Trcaker_App\src\GPS.Api\bin\Debug\net8.0\Microsoft.Extensions.FileSystemGlobbing.dll
@@ -149,6 +147,8 @@ C:\Users\Reza\Desktop\Tracker_App\Trcaker_App\src\GPS.Api\bin\Debug\net8.0\Micro
 C:\Users\Reza\Desktop\Tracker_App\Trcaker_App\src\GPS.Api\bin\Debug\net8.0\Mono.TextTemplating.dll
 C:\Users\Reza\Desktop\Tracker_App\Trcaker_App\src\GPS.Api\bin\Debug\net8.0\Npgsql.dll
 C:\Users\Reza\Desktop\Tracker_App\Trcaker_App\src\GPS.Api\bin\Debug\net8.0\Npgsql.EntityFrameworkCore.PostgreSQL.dll
+C:\Users\Reza\Desktop\Tracker_App\Trcaker_App\src\GPS.Api\bin\Debug\net8.0\Pipelines.Sockets.Unofficial.dll
+C:\Users\Reza\Desktop\Tracker_App\Trcaker_App\src\GPS.Api\bin\Debug\net8.0\StackExchange.Redis.dll
 C:\Users\Reza\Desktop\Tracker_App\Trcaker_App\src\GPS.Api\bin\Debug\net8.0\Swashbuckle.AspNetCore.Swagger.dll
 C:\Users\Reza\Desktop\Tracker_App\Trcaker_App\src\GPS.Api\bin\Debug\net8.0\Swashbuckle.AspNetCore.SwaggerGen.dll
 C:\Users\Reza\Desktop\Tracker_App\Trcaker_App\src\GPS.Api\bin\Debug\net8.0\Swashbuckle.AspNetCore.SwaggerUI.dll
@@ -248,6 +248,3 @@ C:\Users\Reza\Desktop\Tracker_App\Trcaker_App\src\GPS.Api\obj\Debug\net8.0\refin
 C:\Users\Reza\Desktop\Tracker_App\Trcaker_App\src\GPS.Api\obj\Debug\net8.0\GPS.Api.pdb
 C:\Users\Reza\Desktop\Tracker_App\Trcaker_App\src\GPS.Api\obj\Debug\net8.0\GPS.Api.genruntimeconfig.cache
 C:\Users\Reza\Desktop\Tracker_App\Trcaker_App\src\GPS.Api\obj\Debug\net8.0\ref\GPS.Api.dll
-C:\Users\Reza\Desktop\Tracker_App\Trcaker_App\src\GPS.Api\bin\Debug\net8.0\Microsoft.Extensions.Caching.StackExchangeRedis.dll
-C:\Users\Reza\Desktop\Tracker_App\Trcaker_App\src\GPS.Api\bin\Debug\net8.0\Pipelines.Sockets.Unofficial.dll
-C:\Users\Reza\Desktop\Tracker_App\Trcaker_App\src\GPS.Api\bin\Debug\net8.0\StackExchange.Redis.dll

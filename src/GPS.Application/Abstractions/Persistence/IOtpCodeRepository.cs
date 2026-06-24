@@ -12,6 +12,12 @@ public interface IOtpCodeRepository
         DateTimeOffset now,
         CancellationToken cancellationToken);
 
+    Task<List<OtpCode>> GetRecentOtpsAsync(
+        Guid userAccountId,
+        OtpPurpose purpose,
+        DateTimeOffset since,
+        CancellationToken cancellationToken);
+
     Task AddAsync(OtpCode otpCode, CancellationToken cancellationToken);
     Task UpdateAsync(OtpCode otpCode, CancellationToken cancellationToken);
 }

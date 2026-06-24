@@ -19,9 +19,7 @@ public sealed class ResetPasswordCommandHandler(
             request.DeviceIdentifier,
             cancellationToken);
 
-        if (device?.UserAccount is null
-            || !device.UserAccount.IsActive
-            || device.UserAccount.MobileNumber != request.MobileNumber.Trim())
+        if (device?.UserAccount is null || !device.UserAccount.IsActive)
         {
             throw new UnauthorizedAccessException("Invalid reset password information.");
         }

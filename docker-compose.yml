@@ -34,5 +34,14 @@ services:
     ports:
       - "6379:6379"
 
+  web:
+    build:
+      context: ./src/GPS.Web
+      dockerfile: Dockerfile
+    ports:
+      - "3000:80"
+    depends_on:
+      - api
+
 volumes:
   gps_data:
