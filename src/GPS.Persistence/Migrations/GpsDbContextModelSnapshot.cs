@@ -130,6 +130,9 @@ namespace GPS.Persistence.Migrations
                     b.Property<DateTimeOffset>("RecordedAt")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<int?>("Satellites")
+                        .HasColumnType("integer");
+
                     b.Property<decimal?>("SpeedKph")
                         .HasPrecision(7, 2)
                         .HasColumnType("numeric(7,2)");

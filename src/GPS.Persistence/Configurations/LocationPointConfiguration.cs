@@ -16,6 +16,7 @@ internal sealed class LocationPointConfiguration : IEntityTypeConfiguration<Loca
         builder.Property(point => point.SpeedKph).HasPrecision(7, 2);
         builder.Property(point => point.HeadingDegrees).HasPrecision(6, 2);
         builder.Property(point => point.AltitudeMeters).HasPrecision(8, 2);
+        builder.Property(point => point.Satellites);
         builder.Property(point => point.AccuracyMeters).HasPrecision(8, 2);
         builder.Property(point => point.RecordedAt).IsRequired();
         builder.Property(point => point.ReceivedAt).IsRequired();

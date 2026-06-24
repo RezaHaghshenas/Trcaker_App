@@ -14,6 +14,7 @@ using GPS.Application.Devices.Commands.CreateDevice;
 using GPS.Application.Devices.Commands.UpdateDevice;
 using GPS.Application.Devices.Queries.GetDevices;
 using GPS.Application.Devices.Queries.GetDevicesByUserAccount;
+using GPS.Application.LocationPoints.Commands.RecordLocationPoint;
 using GPS.Application.UserAccounts.Commands.CreateUserAccount;
 using GPS.Application.UserAccounts.Commands.DeactivateUserAccount;
 using GPS.Application.UserAccounts.Commands.UpdateUserAccount;
@@ -45,6 +46,7 @@ public static class DependencyInjection
         services.AddScoped<IValidator<GetDevicesByUserAccountQuery>, GetDevicesByUserAccountQueryValidator>();
         services.AddScoped<IValidator<UpdateDeviceCommand>, UpdateDeviceCommandValidator>();
         services.AddScoped<IValidator<ChangeDeviceStatusCommand>, ChangeDeviceStatusCommandValidator>();
+        services.AddScoped<IValidator<RecordLocationPointCommand>, RecordLocationPointCommandValidator>();
         services.AddScoped<IValidator<CreateUserAccountCommand>, CreateUserAccountCommandValidator>();
         services.AddScoped<IValidator<GetUserAccountsQuery>, GetUserAccountsQueryValidator>();
         services.AddScoped<IValidator<UpdateUserAccountCommand>, UpdateUserAccountCommandValidator>();

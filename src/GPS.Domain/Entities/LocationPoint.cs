@@ -12,6 +12,7 @@ public sealed class LocationPoint : AuditableEntity
     public decimal? SpeedKph { get; set; }
     public decimal? HeadingDegrees { get; set; }
     public decimal? AltitudeMeters { get; set; }
+    public int? Satellites { get; set; }
     public decimal? AccuracyMeters { get; set; }
     public DateTimeOffset RecordedAt { get; set; }
     public DateTimeOffset ReceivedAt { get; set; } = DateTimeOffset.UtcNow;

@@ -23,5 +23,6 @@ app.UseHttpsRedirection();
 app.MapAuthEndpoints();
 app.MapUserAccountEndpoints();
 app.MapDeviceEndpoints();
+app.MapLocationPointEndpoints();
 
 app.Run();
