@@ -8,6 +8,8 @@ public sealed class GpsDbContext(DbContextOptions<GpsDbContext> options) : DbCon
 {
     public DbSet<UserAccount> UserAccounts => Set<UserAccount>();
     public DbSet<Device> Devices => Set<Device>();
+    public DbSet<UserSession> UserSessions => Set<UserSession>();
+    public DbSet<OtpCode> OtpCodes => Set<OtpCode>();
     public DbSet<Vehicle> Vehicles => Set<Vehicle>();
     public DbSet<Subscription> Subscriptions => Set<Subscription>();
     public DbSet<LocationPoint> LocationPoints => Set<LocationPoint>();

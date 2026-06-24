@@ -19,6 +19,8 @@ public static class DependencyInjection
 
         services.AddScoped<IDeviceRepository, DeviceRepository>();
         services.AddScoped<IUserAccountRepository, UserAccountRepository>();
+        services.AddScoped<IUserSessionRepository, UserSessionRepository>();
+        services.AddScoped<IOtpCodeRepository, OtpCodeRepository>();
 
         return services;
     }

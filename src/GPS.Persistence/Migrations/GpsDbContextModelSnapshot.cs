@@ -146,6 +146,49 @@ namespace GPS.Persistence.Migrations
                     b.ToTable("location_points", (string)null);
                 });
 
+            modelBuilder.Entity("GPS.Domain.Entities.OtpCode", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("CodeHash")
+                        .IsRequired()
+                        .HasMaxLength(128)
+                        .HasColumnType("character varying(128)");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTimeOffset>("ExpiresAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("MobileNumber")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)");
+
+                    b.Property<string>("Purpose")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)");
+
+                    b.Property<DateTimeOffset?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTimeOffset?>("UsedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("UserAccountId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserAccountId", "MobileNumber", "Purpose");
+
+                    b.ToTable("otp_codes", (string)null);
+                });
+
             modelBuilder.Entity("GPS.Domain.Entities.Subscription", b =>
                 {
                     b.Property<Guid>("Id")
@@ -317,6 +360,42 @@ namespace GPS.Persistence.Migrations
                     b.ToTable("user_accounts", (string)null);
                 });
 
+            modelBuilder.Entity("GPS.Domain.Entities.UserSession", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTimeOffset>("ExpiresAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTimeOffset?>("RevokedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("TokenHash")
+                        .IsRequired()
+                        .HasMaxLength(128)
+                        .HasColumnType("character varying(128)");
+
+                    b.Property<DateTimeOffset?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("UserAccountId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TokenHash")
+                        .IsUnique();
+
+                    b.HasIndex("UserAccountId", "RevokedAt");
+
+                    b.ToTable("user_sessions", (string)null);
+                });
+
             modelBuilder.Entity("GPS.Domain.Entities.Vehicle", b =>
                 {
                     b.Property<Guid>("Id")
@@ -393,6 +472,17 @@ namespace GPS.Persistence.Migrations
                     b.Navigation("Device");
                 });
 
+            modelBuilder.Entity("GPS.Domain.Entities.OtpCode", b =>
+                {
+                    b.HasOne("GPS.Domain.Entities.UserAccount", "UserAccount")
+                        .WithMany("OtpCodes")
+                        .HasForeignKey("UserAccountId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("UserAccount");
+                });
+
             modelBuilder.Entity("GPS.Domain.Entities.Subscription", b =>
                 {
                     b.HasOne("GPS.Domain.Entities.UserAccount", "UserAccount")
@@ -440,6 +530,17 @@ namespace GPS.Persistence.Migrations
                     b.Navigation("UserAccount");
                 });
 
+            modelBuilder.Entity("GPS.Domain.Entities.UserSession", b =>
+                {
+                    b.HasOne("GPS.Domain.Entities.UserAccount", "UserAccount")
+                        .WithMany("Sessions")
+                        .HasForeignKey("UserAccountId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("UserAccount");
+                });
+
             modelBuilder.Entity("GPS.Domain.Entities.Vehicle", b =>
                 {
                     b.HasOne("GPS.Domain.Entities.Device", "Device")
@@ -466,6 +567,10 @@ namespace GPS.Persistence.Migrations
             modelBuilder.Entity("GPS.Domain.Entities.UserAccount", b =>
                 {
                     b.Navigation("Devices");
+
+                    b.Navigation("OtpCodes");
+
+                    b.Navigation("Sessions");
 
                     b.Navigation("Subscriptions");
 

@@ -12,6 +12,17 @@ internal sealed class DeviceRepository(GpsDbContext dbContext) : IDeviceReposito
             .FirstOrDefaultAsync(device => device.Id == id, cancellationToken);
     }
 
+    public Task<Device?> GetByIdentifierWithUserAccountAsync(
+        string deviceIdentifier,
+        CancellationToken cancellationToken)
+    {
+        return dbContext.Devices
+            .Include(device => device.UserAccount)
+            .FirstOrDefaultAsync(
+                device => device.DeviceIdentifier == deviceIdentifier.Trim(),
+                cancellationToken);
+    }
+
     public async Task<IReadOnlyList<Device>> GetListAsync(
         int pageNumber,
         int pageSize,

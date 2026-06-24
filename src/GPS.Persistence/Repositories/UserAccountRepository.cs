@@ -12,6 +12,12 @@ internal sealed class UserAccountRepository(GpsDbContext dbContext) : IUserAccou
             .FirstOrDefaultAsync(account => account.Id == id, cancellationToken);
     }
 
+    public Task<UserAccount?> GetByMobileNumberAsync(string mobileNumber, CancellationToken cancellationToken)
+    {
+        return dbContext.UserAccounts
+            .FirstOrDefaultAsync(account => account.MobileNumber == mobileNumber.Trim(), cancellationToken);
+    }
+
     public async Task<IReadOnlyList<UserAccount>> GetListAsync(
         int pageNumber,
         int pageSize,

@@ -1,4 +1,13 @@
 using FluentValidation;
+using GPS.Application.Authentication;
+using GPS.Application.Authentication.Commands.ChangeMobileNumber;
+using GPS.Application.Authentication.Commands.ChangePassword;
+using GPS.Application.Authentication.Commands.LoginWithPassword;
+using GPS.Application.Authentication.Commands.RequestLoginOtp;
+using GPS.Application.Authentication.Commands.RequestMobileNumberChangeOtp;
+using GPS.Application.Authentication.Commands.RequestPasswordResetOtp;
+using GPS.Application.Authentication.Commands.ResetPassword;
+using GPS.Application.Authentication.Commands.VerifyLoginOtp;
 using GPS.Application.Common.Behaviors;
 using GPS.Application.Devices.Commands.ChangeDeviceStatus;
 using GPS.Application.Devices.Commands.CreateDevice;
@@ -21,7 +30,16 @@ public static class DependencyInjection
         services.AddMediatR(configuration =>
             configuration.RegisterServicesFromAssembly(typeof(DependencyInjection).Assembly));
 
+        services.AddScoped<SessionResolver>();
         services.AddScoped(typeof(IPipelineBehavior<,>), typeof(ValidationBehavior<,>));
+        services.AddScoped<IValidator<LoginWithPasswordCommand>, LoginWithPasswordCommandValidator>();
+        services.AddScoped<IValidator<RequestLoginOtpCommand>, RequestLoginOtpCommandValidator>();
+        services.AddScoped<IValidator<VerifyLoginOtpCommand>, VerifyLoginOtpCommandValidator>();
+        services.AddScoped<IValidator<ChangePasswordCommand>, ChangePasswordCommandValidator>();
+        services.AddScoped<IValidator<RequestPasswordResetOtpCommand>, RequestPasswordResetOtpCommandValidator>();
+        services.AddScoped<IValidator<ResetPasswordCommand>, ResetPasswordCommandValidator>();
+        services.AddScoped<IValidator<RequestMobileNumberChangeOtpCommand>, RequestMobileNumberChangeOtpCommandValidator>();
+        services.AddScoped<IValidator<ChangeMobileNumberCommand>, ChangeMobileNumberCommandValidator>();
         services.AddScoped<IValidator<CreateDeviceCommand>, CreateDeviceCommandValidator>();
         services.AddScoped<IValidator<GetDevicesQuery>, GetDevicesQueryValidator>();
         services.AddScoped<IValidator<GetDevicesByUserAccountQuery>, GetDevicesByUserAccountQueryValidator>();
