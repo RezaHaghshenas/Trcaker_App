@@ -21,8 +21,25 @@ public static class LocationPointEndpoints
     private static async Task<IResult> RecordLocationPointAsync(
         RecordLocationPointCommand command,
         ISender sender,
+        Microsoft.Extensions.Configuration.IConfiguration configuration,
+        HttpContext httpContext,
         CancellationToken cancellationToken)
     {
+        var configuredKey = configuration["DeviceRecordingApiKey"];
+        if (!string.IsNullOrWhiteSpace(configuredKey))
+        {
+            var requestKey = httpContext.Request.Headers["X-Device-ApiKey"].ToString();
+            if (string.IsNullOrWhiteSpace(requestKey))
+            {
+                requestKey = httpContext.Request.Query["apiKey"].ToString();
+            }
+
+            if (requestKey != configuredKey)
+            {
+                return Results.Unauthorized();
+            }
+        }
+
         try
         {
             var response = await sender.Send(command, cancellationToken);

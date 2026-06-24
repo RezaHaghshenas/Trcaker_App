@@ -14,7 +14,8 @@ public static class DeviceEndpoints
     public static IEndpointRouteBuilder MapDeviceEndpoints(this IEndpointRouteBuilder app)
     {
         var devices = app.MapGroup("/api/devices")
-            .WithTags("Devices");
+            .WithTags("Devices")
+            .AddEndpointFilter<GPS.Api.Filters.AuthenticationFilter>();
 
         devices.MapPost("/", CreateDeviceAsync)
             .WithName("CreateDevice")

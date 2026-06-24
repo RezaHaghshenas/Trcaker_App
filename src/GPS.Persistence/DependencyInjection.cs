@@ -23,6 +23,14 @@ public static class DependencyInjection
         services.AddScoped<IUserSessionRepository, UserSessionRepository>();
         services.AddScoped<IOtpCodeRepository, OtpCodeRepository>();
 
+        services.AddStackExchangeRedisCache(options =>
+        {
+            options.Configuration = configuration.GetConnectionString("Redis")
+                ?? throw new InvalidOperationException("Connection string 'Redis' was not found.");
+        });
+
+        services.AddSingleton<GPS.Application.Abstractions.Caching.ICacheService, GPS.Persistence.Caching.RedisCacheService>();
+
         return services;
     }
 }

@@ -11,7 +11,8 @@ public static class AdminDashboardEndpoints
     public static IEndpointRouteBuilder MapAdminDashboardEndpoints(this IEndpointRouteBuilder app)
     {
         var admin = app.MapGroup("/api/admin")
-            .WithTags("Admin Dashboard");
+            .WithTags("Admin Dashboard")
+            .AddEndpointFilter<GPS.Api.Filters.AuthenticationFilter>();
 
         admin.MapGet("/overview", GetOverviewAsync)
             .WithName("GetAdminOverview")

@@ -248,3 +248,6 @@ C:\Users\Reza\Desktop\Tracker_App\Trcaker_App\src\GPS.Api\obj\Debug\net8.0\refin
 C:\Users\Reza\Desktop\Tracker_App\Trcaker_App\src\GPS.Api\obj\Debug\net8.0\GPS.Api.pdb
 C:\Users\Reza\Desktop\Tracker_App\Trcaker_App\src\GPS.Api\obj\Debug\net8.0\GPS.Api.genruntimeconfig.cache
 C:\Users\Reza\Desktop\Tracker_App\Trcaker_App\src\GPS.Api\obj\Debug\net8.0\ref\GPS.Api.dll
+C:\Users\Reza\Desktop\Tracker_App\Trcaker_App\src\GPS.Api\bin\Debug\net8.0\Microsoft.Extensions.Caching.StackExchangeRedis.dll
+C:\Users\Reza\Desktop\Tracker_App\Trcaker_App\src\GPS.Api\bin\Debug\net8.0\Pipelines.Sockets.Unofficial.dll
+C:\Users\Reza\Desktop\Tracker_App\Trcaker_App\src\GPS.Api\bin\Debug\net8.0\StackExchange.Redis.dll

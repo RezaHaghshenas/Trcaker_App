@@ -10,9 +10,10 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddInfrastructure(this IServiceCollection services)
     {
+        services.AddHttpClient();
         services.AddSingleton<IPasswordHasher, PasswordHasher>();
         services.AddSingleton<ITokenGenerator, TokenGenerator>();
-        services.AddSingleton<IOtpSender, LogOtpSender>();
+        services.AddScoped<IOtpSender, KavenegarOtpSender>();
 
         return services;
     }

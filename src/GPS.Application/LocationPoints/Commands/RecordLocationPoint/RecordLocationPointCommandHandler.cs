@@ -1,3 +1,5 @@
+using GPS.Application.Abstractions.Caching;
+using GPS.Application.Abstractions.Notifications;
 using GPS.Application.Abstractions.Persistence;
 using GPS.Domain.Entities;
 using MediatR;
@@ -6,7 +8,9 @@ namespace GPS.Application.LocationPoints.Commands.RecordLocationPoint;
 
 public sealed class RecordLocationPointCommandHandler(
     IDeviceRepository deviceRepository,
-    ILocationPointRepository locationPointRepository) : IRequestHandler<RecordLocationPointCommand, LocationPointDto?>
+    ILocationPointRepository locationPointRepository,
+    ICacheService cacheService,
+    ISignalRNotificationService signalRNotificationService) : IRequestHandler<RecordLocationPointCommand, LocationPointDto?>
 {
     public async Task<LocationPointDto?> Handle(
         RecordLocationPointCommand request,
@@ -40,6 +44,13 @@ public sealed class RecordLocationPointCommandHandler(
         device.LastSeenAt = receivedAt;
         await deviceRepository.UpdateAsync(device, cancellationToken);
 
-        return LocationPointDto.FromEntity(locationPoint, device.DeviceIdentifier);
+        var dto = LocationPointDto.FromEntity(locationPoint, device.DeviceIdentifier);
+
+        var cacheKey = $"device:last-location:{device.DeviceIdentifier}";
+        await cacheService.SetAsync(cacheKey, dto, TimeSpan.FromDays(7), cancellationToken);
+
+        await signalRNotificationService.NotifyLocationRecordedAsync(device.UserAccountId, device.DeviceIdentifier, dto, cancellationToken);
+
+        return dto;
     }
 }

@@ -12,26 +12,29 @@ public static class UserAccountEndpoints
 {
     public static IEndpointRouteBuilder MapUserAccountEndpoints(this IEndpointRouteBuilder app)
     {
-        var userAccounts = app.MapGroup("/api/user-accounts")
+        var group = app.MapGroup("/api/user-accounts")
             .WithTags("User Accounts");
 
-        userAccounts.MapPost("/", CreateUserAccountAsync)
+        group.MapPost("/", CreateUserAccountAsync)
             .WithName("CreateUserAccount")
             .WithOpenApi();
 
-        userAccounts.MapGet("/", GetUserAccountsAsync)
+        var secured = group.MapGroup("/")
+            .AddEndpointFilter<GPS.Api.Filters.AuthenticationFilter>();
+
+        secured.MapGet("/", GetUserAccountsAsync)
             .WithName("GetUserAccounts")
             .WithOpenApi();
 
-        userAccounts.MapGet("/{id:guid}", GetUserAccountByIdAsync)
+        secured.MapGet("/{id:guid}", GetUserAccountByIdAsync)
             .WithName("GetUserAccountById")
             .WithOpenApi();
 
-        userAccounts.MapPut("/{id:guid}", UpdateUserAccountAsync)
+        secured.MapPut("/{id:guid}", UpdateUserAccountAsync)
             .WithName("UpdateUserAccount")
             .WithOpenApi();
 
-        userAccounts.MapPost("/{id:guid}/deactivate", DeactivateUserAccountAsync)
+        secured.MapPost("/{id:guid}/deactivate", DeactivateUserAccountAsync)
             .WithName("DeactivateUserAccount")
             .WithOpenApi();
 

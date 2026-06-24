@@ -1,3 +1,4 @@
+using GPS.Application.Abstractions.Caching;
 using GPS.Application.Abstractions.Persistence;
 using GPS.Application.Abstractions.Security;
 
@@ -5,12 +6,22 @@ namespace GPS.Application.Authentication;
 
 public sealed class SessionResolver(
     IUserSessionRepository userSessionRepository,
-    ITokenGenerator tokenGenerator)
+    ITokenGenerator tokenGenerator,
+    ICacheService cacheService)
 {
     public async Task<SessionUser> ResolveAsync(string sessionToken, CancellationToken cancellationToken)
     {
+        var tokenHash = tokenGenerator.Hash(sessionToken);
+        var cacheKey = $"session:hash:{tokenHash}";
+
+        var cachedUser = await cacheService.GetAsync<SessionUser>(cacheKey, cancellationToken);
+        if (cachedUser is not null)
+        {
+            return cachedUser;
+        }
+
         var session = await userSessionRepository.GetActiveByTokenHashAsync(
-            tokenGenerator.Hash(sessionToken),
+            tokenHash,
             DateTimeOffset.UtcNow,
             cancellationToken);
 
@@ -19,9 +30,13 @@ public sealed class SessionResolver(
             throw new UnauthorizedAccessException("Invalid or expired session.");
         }
 
-        return new SessionUser(
+        var sessionUser = new SessionUser(
             session.UserAccount.Id,
             session.UserAccount.FullName,
             session.UserAccount.MobileNumber);
+
+        await cacheService.SetAsync(cacheKey, sessionUser, TimeSpan.FromMinutes(5), cancellationToken);
+
+        return sessionUser;
     }
 }
