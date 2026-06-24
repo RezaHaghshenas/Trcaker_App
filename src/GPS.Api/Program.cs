@@ -24,5 +24,6 @@ app.MapAuthEndpoints();
 app.MapUserAccountEndpoints();
 app.MapDeviceEndpoints();
 app.MapLocationPointEndpoints();
+app.MapTrackingEndpoints();
 
 app.Run();
