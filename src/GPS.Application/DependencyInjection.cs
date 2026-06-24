@@ -9,6 +9,7 @@ using GPS.Application.Authentication.Commands.RequestPasswordResetOtp;
 using GPS.Application.Authentication.Commands.ResetPassword;
 using GPS.Application.Authentication.Commands.VerifyLoginOtp;
 using GPS.Application.Common.Behaviors;
+using GPS.Application.DevicePresence.Queries.GetDevicePresence;
 using GPS.Application.Devices.Commands.ChangeDeviceStatus;
 using GPS.Application.Devices.Commands.CreateDevice;
 using GPS.Application.Devices.Commands.UpdateDevice;
@@ -45,6 +46,7 @@ public static class DependencyInjection
         services.AddScoped<IValidator<ResetPasswordCommand>, ResetPasswordCommandValidator>();
         services.AddScoped<IValidator<RequestMobileNumberChangeOtpCommand>, RequestMobileNumberChangeOtpCommandValidator>();
         services.AddScoped<IValidator<ChangeMobileNumberCommand>, ChangeMobileNumberCommandValidator>();
+        services.AddScoped<IValidator<GetDevicePresenceQuery>, GetDevicePresenceQueryValidator>();
         services.AddScoped<IValidator<CreateDeviceCommand>, CreateDeviceCommandValidator>();
         services.AddScoped<IValidator<GetDevicesQuery>, GetDevicesQueryValidator>();
         services.AddScoped<IValidator<GetDevicesByUserAccountQuery>, GetDevicesByUserAccountQueryValidator>();

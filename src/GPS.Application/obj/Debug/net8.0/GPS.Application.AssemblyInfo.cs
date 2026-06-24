@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("GPS.Application")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+af2f42b0565c1c457d3021e2c7fa34060e4213cb")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5291259b499c2b863965e2ecb2981fcdc9e8151d")]
 [assembly: System.Reflection.AssemblyProductAttribute("GPS.Application")]
 [assembly: System.Reflection.AssemblyTitleAttribute("GPS.Application")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
