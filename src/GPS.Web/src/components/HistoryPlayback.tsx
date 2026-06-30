@@ -24,9 +24,10 @@ interface HistoryPlaybackProps {
   theme: "dark" | "light";
   onBack: () => void;
   onSubscriptionExpired?: () => void;
+  onUnauthorized?: () => void;
 }
 
-export default function HistoryPlayback({ apiBaseUrl, token, device, theme, onBack, onSubscriptionExpired }: HistoryPlaybackProps) {
+export default function HistoryPlayback({ apiBaseUrl, token, device, theme, onBack, onSubscriptionExpired, onUnauthorized }: HistoryPlaybackProps) {
   const mapContainerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
   const playMarkerRef = useRef<maplibregl.Marker | null>(null);
@@ -36,14 +37,17 @@ export default function HistoryPlayback({ apiBaseUrl, token, device, theme, onBa
   const [currentIndex, setCurrentIndex] = useState(0);
   const [playbackSpeed, setPlaybackSpeed] = useState(1); // 1x, 2x, 5x, 10x
   
-  // Date states (default to last 24 hours)
+  // Date states (default to last 24 hours in local timezone)
   const [fromDate, setFromDate] = useState(() => {
     const d = new Date();
     d.setHours(d.getHours() - 24);
-    return d.toISOString().slice(0, 16);
+    const tzOffset = d.getTimezoneOffset() * 60000;
+    return new Date(d.getTime() - tzOffset).toISOString().slice(0, 16);
   });
   const [toDate, setToDate] = useState(() => {
-    return new Date().toISOString().slice(0, 16);
+    const d = new Date();
+    const tzOffset = d.getTimezoneOffset() * 60000;
+    return new Date(d.getTime() - tzOffset).toISOString().slice(0, 16);
   });
 
   const [mapTilerKey] = useState(localStorage.getItem("MAPTILER_API_KEY") || "");
@@ -121,6 +125,11 @@ export default function HistoryPlayback({ apiBaseUrl, token, device, theme, onBa
         `${apiBaseUrl}/api/tracking/devices/${device.deviceIdentifier}/locations?from=${fromIso}&to=${toIso}&sessionToken=${token}`
       );
 
+      if (response.status === 401) {
+        onUnauthorized?.();
+        return;
+      }
+
       if (response.status === 403) {
         const errData = await response.json().catch(() => ({}));
         if (errData.error === "SubscriptionExpired") {
@@ -152,6 +161,11 @@ export default function HistoryPlayback({ apiBaseUrl, token, device, theme, onBa
       setLoading(false);
     }
   };
+
+  // Automatically load history on mount
+  useEffect(() => {
+    handleLoadHistory();
+  }, []);
 
   const drawRouteOnMap = (routePoints: LocationPoint[]) => {
     const map = mapRef.current;

@@ -27,9 +27,10 @@ interface DashboardProps {
   theme: "dark" | "light";
   onSelectHistory: (device: Device) => void;
   onSubscriptionExpired?: () => void;
+  onUnauthorized?: () => void;
 }
 
-export default function Dashboard({ apiBaseUrl, token, theme, onSelectHistory, onSubscriptionExpired }: DashboardProps) {
+export default function Dashboard({ apiBaseUrl, token, theme, onSelectHistory, onSubscriptionExpired, onUnauthorized }: DashboardProps) {
   const mapContainerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
   const markersRef = useRef<{ [key: string]: maplibregl.Marker }>({});
@@ -66,6 +67,11 @@ export default function Dashboard({ apiBaseUrl, token, theme, onSelectHistory, o
       try {
         const response = await fetch(`${apiBaseUrl}/api/tracking/my-devices?sessionToken=${token}`);
         
+        if (response.status === 401) {
+          onUnauthorized?.();
+          return;
+        }
+
         if (response.status === 403) {
           const errData = await response.json().catch(() => ({}));
           if (errData.error === "SubscriptionExpired") {

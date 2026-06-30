@@ -99,7 +99,10 @@ export default function Login({ apiBaseUrl, onLoginSuccess, theme, setTheme }: L
       const response = await fetch(`${apiBaseUrl}/api/auth/login/password`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ deviceIdentifier, password }),
+        body: JSON.stringify({ 
+          deviceIdentifier: deviceIdentifier.trim(), 
+          password: password.trim() 
+        }),
       });
 
       if (!response.ok) {
@@ -134,7 +137,7 @@ export default function Login({ apiBaseUrl, onLoginSuccess, theme, setTheme }: L
       const response = await fetch(`${apiBaseUrl}/api/auth/login/otp/request`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ deviceIdentifier }),
+        body: JSON.stringify({ deviceIdentifier: deviceIdentifier.trim() }),
       });
 
       if (response.status === 204 || response.ok) {
@@ -166,7 +169,10 @@ export default function Login({ apiBaseUrl, onLoginSuccess, theme, setTheme }: L
       const response = await fetch(`${apiBaseUrl}/api/auth/login/otp/verify`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ deviceIdentifier, code: otpCode }),
+        body: JSON.stringify({ 
+          deviceIdentifier: deviceIdentifier.trim(), 
+          code: otpCode.trim() 
+        }),
       });
 
       if (!response.ok) {
@@ -201,7 +207,7 @@ export default function Login({ apiBaseUrl, onLoginSuccess, theme, setTheme }: L
       const response = await fetch(`${apiBaseUrl}/api/auth/password/reset/request`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ deviceIdentifier }),
+        body: JSON.stringify({ deviceIdentifier: deviceIdentifier.trim() }),
       });
 
       if (response.status === 204 || response.ok) {
@@ -238,7 +244,11 @@ export default function Login({ apiBaseUrl, onLoginSuccess, theme, setTheme }: L
       const response = await fetch(`${apiBaseUrl}/api/auth/password/reset`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ deviceIdentifier, code: otpCode, newPassword }),
+        body: JSON.stringify({ 
+          deviceIdentifier: deviceIdentifier.trim(), 
+          code: otpCode.trim(), 
+          newPassword: newPassword.trim() 
+        }),
       });
 
       if (response.status === 204 || response.ok) {

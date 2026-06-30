@@ -7,6 +7,7 @@ interface AccountSettingsProps {
   userAccountId: string;
   onBack: () => void;
   onSubscriptionExpired?: () => void;
+  onUnauthorized?: () => void;
 }
 
 export default function AccountSettings({ 
@@ -14,7 +15,8 @@ export default function AccountSettings({
   token, 
   userAccountId, 
   onBack,
-  onSubscriptionExpired 
+  onSubscriptionExpired,
+  onUnauthorized
 }: AccountSettingsProps) {
   // Profile state
   const [fullName, setFullName] = useState("");
@@ -52,6 +54,11 @@ export default function AccountSettings({
       try {
         const response = await fetch(`${apiBaseUrl}/api/app/profile?sessionToken=${token}`);
         
+        if (response.status === 401) {
+          onUnauthorized?.();
+          return;
+        }
+
         if (response.status === 403) {
           const errData = await response.json().catch(() => ({}));
           if (errData.error === "SubscriptionExpired") {
@@ -70,7 +77,7 @@ export default function AccountSettings({
       }
     };
     loadProfile();
-  }, [apiBaseUrl, token, onSubscriptionExpired]);
+  }, [apiBaseUrl, token, onSubscriptionExpired, onUnauthorized]);
 
   const handleUpdateProfile = async (e: React.FormEvent) => {
     e.preventDefault();
